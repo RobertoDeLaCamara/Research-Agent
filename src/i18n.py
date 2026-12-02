@@ -75,6 +75,9 @@ STRINGS: dict[str, dict[str, str]] = {
         # Node progress messages
         "node_initialize_state": "⚙️ Inicializando estado...",
         "node_plan_research": "🗺️ Planificando estrategia de búsqueda...",
+        "node_parallel_search": "🔍 Buscando en todas las fuentes en paralelo...",
+        "parallel_progress": "🔍 **Búsqueda paralela** ({done}/{total})",
+        "source_local_rag": "RAG local",
         "node_search_videos": "📺 Buscando vídeos en YouTube...",
         "node_summarize_videos": "📝 Resumiendo contenido audiovisual...",
         "node_search_web": "🌐 Explorando la web...",
@@ -180,6 +183,9 @@ STRINGS: dict[str, dict[str, str]] = {
         # Node progress messages
         "node_initialize_state": "⚙️ Initializing state...",
         "node_plan_research": "🗺️ Planning research strategy...",
+        "node_parallel_search": "🔍 Searching all sources in parallel...",
+        "parallel_progress": "🔍 **Parallel search** ({done}/{total})",
+        "source_local_rag": "Local RAG",
         "node_search_videos": "📺 Searching YouTube videos...",
         "node_summarize_videos": "📝 Summarizing video content...",
         "node_search_web": "🌐 Browsing the web...",

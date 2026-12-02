@@ -353,13 +353,13 @@ if st.button(_["start_btn"]):
                     "web": "Web (DuckDuckGo)", "wiki": "Wikipedia", "arxiv": "arXiv",
                     "scholar": "Semantic Scholar", "github": "GitHub", "hn": "Hacker News",
                     "so": "Stack Overflow", "reddit": "Reddit", "youtube": "YouTube",
-                    "local_rag": "RAG local",
+                    "local_rag": _["source_local_rag"],
                 }
 
                 node_messages = {
                     "initialize_state": _["node_initialize_state"],
                     "plan_research": _["node_plan_research"],
-                    "parallel_search": "🔍 Buscando en todas las fuentes en paralelo...",
+                    "parallel_search": _["node_parallel_search"],
                     "search_videos": _["node_search_videos"],
                     "summarize_videos": _["node_summarize_videos"],
                     "search_web": _["node_search_web"],
@@ -427,7 +427,7 @@ if st.button(_["start_btn"]):
                                     final_state.update(state_update)
                                 
                                 # UI Updates for Completed Nodes
-                                completed_msg = node_messages.get(node_name, f"Ejecutando {node_name}...")
+                                completed_msg = node_messages.get(node_name, _["node_fallback"].format(node=node_name))
                                 st.write(f"✅ {completed_msg}")
                                 # Clean up progress bar when RAG finishes
                                 if node_name == "local_rag":
@@ -435,7 +435,7 @@ if st.button(_["start_btn"]):
                                 
                                 next_node = state_update.get("next_node") if state_update else None
                                 if next_node and next_node != "END":
-                                    next_msg = node_messages.get(next_node, f"Iniciando {next_node}...")
+                                    next_msg = node_messages.get(next_node, _["node_fallback"].format(node=next_node))
                                     status_container.info(f"⏳ {next_msg}")
                                 else:
                                     status_container.empty()
@@ -461,7 +461,7 @@ if st.button(_["start_btn"]):
                                 parts.append("✅ " + ", ".join(done_labels))
                             if run_labels:
                                 parts.append("⏳ " + ", ".join(run_labels))
-                            status_container.info(f"🔍 **Búsqueda paralela** ({len(done)}/{total})\n\n" + "\n\n".join(parts))
+                            status_container.info(_["parallel_progress"].format(done=len(done), total=total) + "\n\n" + "\n\n".join(parts))
                         except Exception:
                             pass
 
