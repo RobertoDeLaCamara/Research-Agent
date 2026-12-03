@@ -725,11 +725,15 @@ def generate_report_node(state: AgentState) -> dict:
     # Sanitize topic for filename (prevent path injection / Errno 2)
     safe_topic = topic.replace(" ", "_").replace("/", "_").replace("\\", "_")[:30]
     md_path = os.path.join(reports_dir, f"reporte_{safe_topic}.md")
-    try:
-        with open(md_path, "w", encoding="utf-8") as f:
-            f.write(markdown_text)
-    except Exception as e:
-        logger.error(f"Error saving MD (surrogate check): {e}")
+    # reporte_final.md is the latest report, like reporte_final.html/.docx:
+    # the app's Markdown download button reads it. The per-topic file is
+    # kept for the MCP server, which lists reports by topic.
+    for path in (md_path, os.path.join(reports_dir, "reporte_final.md")):
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(markdown_text)
+        except Exception as e:
+            logger.error(f"Error saving MD {path} (surrogate check): {e}")
     
     # Generamos el DOCX
     docx_path = os.path.join(reports_dir, "reporte_final.docx")
