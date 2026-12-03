@@ -26,6 +26,10 @@ license: mit
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20this%20project-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bobelsilencioso)
 [![HF Space](https://img.shields.io/badge/🤗%20Live%20Demo-HF%20Spaces-FFD21E)](https://huggingface.co/spaces/ecerocg/research-agent)
 
+![Research-Agent demo — enter a topic, watch 10 sources search in parallel, inspect the synthesized HTML report, export center, and source explorer](docs/assets/demo.gif)
+
+*End-to-end flow: enter a topic → parallel search across 10 sources → synthesized report with word count & reading time, PDF/Word/HTML export, source explorer, and follow-up chat.*
+
 
 ## 🌟 Key Features
 
