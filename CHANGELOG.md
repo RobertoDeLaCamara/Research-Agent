@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 - Corrected test counts, coverage figures, timeouts and examples against the code.
+- The README opens with a 10-second demo capture (`docs/assets/demo.gif`) of the main flow, with a caption
+  listing the exports the UI offers, Markdown included.
+- `reports/reporte_final.md` is listed among the generated reports.
 
 ### Security
 - API keys and the model a visitor enters in the UI are now scoped to that visitor's session. They were written
@@ -35,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the value of its (disabled) field. See `src/credentials.py`.
 
 ### Added
+- Web and Reddit search use a self-hosted SearXNG instance when `SEARXNG_URL` is set, with `ddgs` as fallback;
+  `docker-compose.yml` adds a `searxng` service under the `searxng` profile.
 - Hybrid local RAG (`RAG_MODE=hybrid`): ChromaDB dense search + SQLite FTS5/BM25 fused with RRF, returning the
   best chunks with book and page instead of whole files; `python -m src.tools.rag_index` builds and updates the
   index (incremental, replaces changed files, skips table-of-contents/garbled chunks). Default stays `legacy`.
@@ -50,6 +55,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OpenAI-compatible LLM backend support (Groq, Gemini, OpenAI, LM Studio, Together, OpenRouter).
 
 ### Fixed
+- Parallel search progress and fallback node messages are localized.
+- `reports/reporte_final.md` is written alongside the per-topic report, so the Markdown download shows in the
+  Download Center.
 - MCP server: the timeout error reported 180 s while the real limit was 420 s; the limit is now configurable
   (`RESEARCH_AGENT_TIMEOUT`, default 900 s) and reported accurately. The full Markdown report is returned
   instead of a 3000-char preview, and the report is located by modification time instead of a fragile
