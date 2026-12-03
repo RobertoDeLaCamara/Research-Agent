@@ -28,7 +28,7 @@ license: mit
 
 ![Research-Agent demo — enter a topic, watch 10 sources search in parallel, inspect the synthesized HTML report, export center, and source explorer](docs/assets/demo.gif)
 
-*End-to-end flow: enter a topic → parallel search across 10 sources → synthesized report with word count & reading time, PDF/Word/HTML export, source explorer, and follow-up chat.*
+*End-to-end flow: enter a topic → parallel search across 10 sources → synthesized report with word count & reading time, PDF/Word/Markdown/HTML export, source explorer, and follow-up chat.*
 
 
 ## 🌟 Key Features
