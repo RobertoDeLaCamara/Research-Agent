@@ -79,3 +79,20 @@ def test_word_count_and_reading_time_appears_in_report(mock_agent_state):
     result = generate_report_node(mock_agent_state)
     assert "palabras" in result["report"]
     assert "Lectura estimada" in result["report"]
+
+
+def test_generate_report_node_writes_latest_markdown(mock_agent_state, tmp_path, monkeypatch):
+    """The app's Markdown download reads reports/reporte_final.md: it must exist
+    and match the per-topic file the MCP server reads."""
+    monkeypatch.chdir(tmp_path)
+    mock_agent_state["topic"] = "Markdown Topic"
+    mock_agent_state["consolidated_summary"] = "Body of the synthesis."
+
+    generate_report_node(mock_agent_state)
+
+    latest = tmp_path / "reports" / "reporte_final.md"
+    per_topic = tmp_path / "reports" / "reporte_Markdown_Topic.md"
+    assert latest.exists()
+    assert per_topic.exists()
+    assert latest.read_text(encoding="utf-8") == per_topic.read_text(encoding="utf-8")
+    assert "Body of the synthesis." in latest.read_text(encoding="utf-8")

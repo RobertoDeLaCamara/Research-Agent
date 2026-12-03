@@ -149,6 +149,7 @@ consolidated_summary
         │           (CSS variables, responsive, source badges)
         │
         ├─ Markdown → reports/reporte_{topic}.md
+        │             + reports/reporte_final.md (latest, for the download button)
         │
         ├─ DOCX   → reports/reporte_final.docx
         │           (python-docx Document)
