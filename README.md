@@ -167,7 +167,8 @@ All generated reports are automatically saved to the `./reports/` directory.
 - `reporte_final.html` (Interactive)
 - `reporte_investigacion.pdf` (Print-ready)
 - `reporte_final.docx` (Editable)
-- `reporte_[topic].md` (Raw content)
+- `reporte_final.md` (Raw content, latest report; the app's Markdown download)
+- `reporte_[topic].md` (Raw content, one per topic; read by the MCP server)
 
 ```
 Research-Agent/
